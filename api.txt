@@ -1,0 +1,170 @@
+POST:
+localhost:5000/api/user/admin
+
+Body: 
+{
+  "name": "chiranj",
+  "email": "chiranj@gmail.com",
+  "password": "12345",
+  "role": "admin"
+}
+
+Response: 
+201 
+{
+  "name": "chiranj",
+  "email": "chiranj@gmail.com",
+  "password": "$2b$10$rbKKpmOUbmPqrQzUhMLEIuew.yxkozGeN6urTpu4PFFAHRUBZ8ab2",
+  "role": "admin",
+  "_id": "69561dcf38ecc26837611d54",
+  "createdAt": "2026-01-01T07:10:07.171Z",
+  "updatedAt": "2026-01-01T07:10:07.171Z",
+  "__v": 0
+}
+
+2) 
+
+{
+  "name": "chiranjet",
+  "email": "chiranjet@gmail.com",
+  "password": "12345"
+ 
+}
+
+Response:
+
+{
+  "name": "chiranjet",
+  "email": "chiranjet@gmail.com",
+  "password": "$2b$10$UI5YMrKf38hJyr9E2vjJWeCwJw6Tgs2OAjD2R.WE3Ec8qmNLY5lzS",
+  "role": "user",
+  "_id": "69561e4438ecc26837611d56",
+  "createdAt": "2026-01-01T07:12:04.560Z",
+  "updatedAt": "2026-01-01T07:12:04.560Z",
+  "__v": 0
+}
+
+
+
+
+
+=============================================================================
+
+login: 
+-------
+POST :
+localhost:5000/api/auth/login
+Body:
+{
+  "email": "chiranjet@gmail.com",
+  "password": "12345"
+}
+Response: 
+{
+  "success": "Login successful",
+  "session": "chiranjet",
+  "my token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTU2MWU0NDM4ZWNjMjY4Mzc2MTFkNTYiLCJyb2xlIjoidXNlciIsImVtYWlsIjoiY2hpcmFuamV0QGdtYWlsLmNvbSIsImlhdCI6MTc2NzI1MTcxOSwiZXhwIjoxNzY3MjU1MzE5fQ.hDL9pykvdCSddChLDhIltKBgHC2Eso7s1QJpKhj3BwM"
+}
+====================================================
+GET:
+
+localhost:5000/api/user
+
+Authentication Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTU0YjFmNTAxMzM5MDc4ZTNkODQxMWUiLCJlbWFpbCI6ImNoaXJhbmpAZ21haWwuY29tIiwiaWF0IjoxNzY3MTU4NTMwLCJleHAiOjE3NjcxNjIxMzB9.23McZTqE_1p8pC2LQT2MPf9q8yawCBO0L1ErKB-U6Bc
+[
+  {
+    "_id": "6954afce01339078e3d84112",
+    "name": "chiranjeevi",
+    "email": "chir@gmail.com",
+    "password": "$2b$10$kQNqlBSD6Ljxg9aJSLTmUeHyId/1hD2G5kVxMaVNEDNE2ohe7Lvga",
+    "role": "admin",
+    "createdAt": "2025-12-31T05:08:30.556Z",
+    "updatedAt": "2025-12-31T05:08:30.556Z",
+    "__v": 0
+  },
+  {
+    "_id": "6954b11201339078e3d84118",
+    "name": "chiranjeevi",
+    "email": "chir0@gmail.com",
+    "password": "$2b$10$iob7t380CwxrwbcIAvYMWOVobvuM.l3Ld8sUdHXTblotdopZooT86",
+    "role": "admin",
+    "createdAt": "2025-12-31T05:13:54.617Z",
+    "updatedAt": "2025-12-31T05:13:54.617Z",
+    "__v": 0
+  },
+  {
+    "_id": "6954b11901339078e3d8411a",
+    "name": "chiranjeevi",
+    "email": "chir1@gmail.com",
+    "password": "$2b$10$jj8PT8bM0JYqJlNgLybT.e.G/NyGpWhb9CTrcCjFIhMEqrT9QPbPu",
+    "role": "admin",
+    "createdAt": "2025-12-31T05:14:01.439Z",
+    "updatedAt": "2025-12-31T05:14:01.439Z",
+    "__v": 0
+  },
+  {
+    "_id": "69561dcf38ecc26837611d54",
+    "name": "chiranj",
+    "email": "chiranj@gmail.com",
+    "password": "$2b$10$rbKKpmOUbmPqrQzUhMLEIuew.yxkozGeN6urTpu4PFFAHRUBZ8ab2",
+    "role": "admin",
+    "createdAt": "2026-01-01T07:10:07.171Z",
+    "updatedAt": "2026-01-01T07:10:07.171Z",
+    "__v": 0
+  },
+  {
+    "_id": "69561e4438ecc26837611d56",
+    "name": "chiranjet",
+    "email": "chiranjet@gmail.com",
+    "password": "$2b$10$UI5YMrKf38hJyr9E2vjJWeCwJw6Tgs2OAjD2R.WE3Ec8qmNLY5lzS",
+    "role": "user",
+    "createdAt": "2026-01-01T07:12:04.560Z",
+    "updatedAt": "2026-01-01T07:12:04.560Z",
+    "__v": 0
+  }
+]
+---------------------------
+
+GET
+localhost:5000/api/user/secure-users
+
+Response:
+{
+  "message": "No token provided or malformed header"
+}
+
+
+GET  localhost:5000/api/auth/session-check
+
+Response:
+
+{
+  "session": {
+    "cookie": {
+      "originalMaxAge": 360000,
+      "expires": "2026-01-01T07:46:31.602Z",
+      "secure": false,
+      "httpOnly": true,
+      "path": "/",
+      "sameSite": "lax"
+    }
+  },
+  "dummy": "dummyMsg"
+}
+
+---------------------------
+Delete
+localhost:5000/api/user/6954b1f501339078e3d8411e
+
+Pass the token in header
+
+Body: 
+{
+  "role": "admin"
+}
+
+Response
+{
+  "message": "User is deleted",
+  "deletedId": "6954b1f501339078e3d8411e"
+}
